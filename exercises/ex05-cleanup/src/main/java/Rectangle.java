@@ -1,29 +1,40 @@
+/**
+ * This is a Javadoc for the Rectangle class.
+ * Its more making, scaling, and calculating the area of rectangles.
+ */
 public class Rectangle {
-    private double width;
-    private double height;
+  private double width;
+  private double height;
 
-    public Rectangle(double w,double h){
-        this.width=w;
-        this.height=h;
-    }
+  /**.
+   * * make a rectangle given a width and height
+   * */
+  public Rectangle(double w, double h) {
+    this.width = w;
+    this.height = h;
+  }
 
-    public double area(){
-        return width*height;
-    }
+  /**.
+   * * calculate rectangle area
+   * */
+  public double area() {
+    return width * height;
+  }
 
-    /**
-     * scales the rectangle
-     * @param factor
-     */
-    public void scale(double factor) {
-      width = width * factor;
-      height = height * factor;
-    }
+  /**.
+   * Scales the width and height of this rectangle by a factor (double)
+   *
+   * @param factor any double
+   */
+  public void scale(double factor) {
+    width = width * factor;
+    height = height * factor;
+  }
 
-    public boolean isLargerThan(Rectangle other){
-        if(area() > other.area())
-            return true;
-        else
-            return false;
-    }
+  /**.
+   * * compare area with another Rectangle
+   * */
+  public boolean isLargerThan(Rectangle other) {
+    return area() > other.area();
+  }
 }

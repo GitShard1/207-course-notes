@@ -22,6 +22,28 @@ public class DigitSum {
      */
     public static int digitSum(int n) {
         // TODO: complete
-        return 0;
+
+        n = Math.abs(n);
+
+        String str_int = String.valueOf(n);
+
+        int sum = 0;
+        int currDigit = 0;
+
+        while (currDigit < str_int.length() ) {
+            // System.out.println(currDigit);
+            System.out.println(str_int.toCharArray()[currDigit]);
+
+            sum += Character.getNumericValue(str_int.toCharArray()[currDigit]);
+
+            currDigit += 1;
+        }
+
+//        for (char digit : str_int.toCharArray()) {
+//            System.out.println(digit);
+//            sum += (int) digit;
+//        }
+
+        return sum;
     }
 }
