@@ -2,6 +2,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Exercise (Chapter: APIs, JSON, and Files) — reading data from a file into objects.
@@ -186,16 +188,50 @@ public class NumberTriangle {
     NumberTriangle top = null;
 
     String line = br.readLine();
+    int lineCount = 0;
+
+    List<NumberTriangle> prevNumberTriangleList = new ArrayList<>();
+
     while (line != null) {
 
       // Remove this line when you are done; it is here so that the starter code
       // prints the contents of the file when you run it.
-      System.out.println(line);
+      // System.out.println(line);
 
       // TODO: process the line. Splitting it on spaces gives you the numbers in
       //       this row; make a NumberTriangle for each one, then wire this row up
       //       as the children of the previous row. Remember the aliasing: the
       //       right child of one node is the left child of the next node over.
+
+      // pattern: 1 -> 1,2 / 2 -> 2,3 / 3 -> 3,4
+      String[] lineNums = line.split(" ");
+
+      lineCount += 1;
+      if (lineCount == 1) {
+        top = new NumberTriangle(Integer.parseInt(lineNums[0]) );
+        prevNumberTriangleList.add(top);
+      } else {
+
+        List<NumberTriangle> newTriangleList = new ArrayList<>();
+        for (String numStr : lineNums) {
+            newTriangleList.add(new NumberTriangle(Integer.parseInt(numStr) ) );
+        }
+
+        int i = -1;
+        for (NumberTriangle numTriangle : prevNumberTriangleList) {
+          i += 1;
+
+          numTriangle.left = newTriangleList.get(i);
+          if (i+1+1 <= newTriangleList.size() ) {
+            numTriangle.right = newTriangleList.get(i+1);
+          }
+
+        }
+
+        prevNumberTriangleList.clear();
+        prevNumberTriangleList = newTriangleList;
+      }
+
 
       // read the next line
       line = br.readLine();
